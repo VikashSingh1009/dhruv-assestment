@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Name - Excellence in Education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 5px 15px;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        /* CTA Buttons */
+        .cta-section {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #28a745;
+        }
+
+        .btn-secondary:hover {
+            background: #218838;
+        }
+
+        .btn-tertiary {
+            background: #fd7e14;
+        }
+
+        .btn-tertiary:hover {
+            background: #e56a00;
+        }
+
+        /* Lead Form */
+        .lead-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            animation: slideIn 0.3s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .fee-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .fee-item h4 {
+            color: #333;
+            margin: 0;
+        }
+
+        .fee-amount {
+            font-size: 1.2rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Message Box */
+        .message {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lead-form {
+                padding: 20px;
+            }
+
+            .btn {
+                display: block;
+                width: 90%;
+                margin: 10px auto;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 20px;
+            }
+        }   
+    /* Brochure Download Modal */
+    .brochure-modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        backdrop-filter: blur(5px);
+        animation: fadeIn 0.3s;
+    }
+
+    .brochure-modal-content {
+        background: white;
+        margin: 5% auto;
+        padding: 40px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 500px;
+        animation: slideIn 0.3s;
+        position: relative;
+    }
+
+    .brochure-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .brochure-header h3 {
+        color: #667eea;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .brochure-header p {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .quick-form {
+        margin-bottom: 20px;
+    }
+
+    .quick-form .form-group {
+        margin-bottom: 15px;
+    }
+
+    .download-success {
+        display: none;
+        text-align: center;
+        padding: 30px;
+        animation: fadeIn 0.5s;
+    }
+
+    .download-success .icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+
+    .download-success h4 {
+        color: #28a745;
+        margin-bottom: 10px;
+    }
+
+    .download-info {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    .download-info h5 {
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    .download-info ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .download-info li {
+        padding: 8px 0;
+        color: #666;
+        position: relative;
+        padding-left: 25px;
+    }
+
+    .download-info li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .skip-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #666;
+        font-size: 0.9rem;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+
+    .skip-link:hover {
+        color: #667eea;
+    }
+
+    .brochure-close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 30px;
+        color: #999;
+        cursor: pointer;
+    }
+
+    .brochure-close:hover {
+        color: #333;
+    }
+
+    /* Loading animation */
+    .loading-spinner {
+        display: none;
+        width: 40px;
+        height: 40px;
+        margin: 20px auto;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Sharda University </h1>
+            <p>Shaping Tomorrow's Leaders Today</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#fees">Fees</a></li>
+            <li><a href="#placements">Placements</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#apply">Apply Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- Overview Section -->
+    <section id="overview" class="section">
+        <div class="container">
+            <h2>University Overview</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #666;">
+                Sharda University is a premier institution dedicated to providing world-class education 
+                across multiple disciplines. With over 50 years of academic excellence, we've been at the 
+                forefront of educational innovation, research, and community service.
+            </p>
+            <div class="grid">
+                <div class="card">
+                    <h3>50+ Years of Excellence</h3>
+                    <p>Established in 1970, we've been shaping minds for over five decades.</p>
+                </div>
+                <div class="card">
+                    <h3>200+ Programs</h3>
+                    <p>Wide range of undergraduate, postgraduate, and doctoral programs.</p>
+                </div>
+                <div class="card">
+                    <h3>Global Recognition</h3>
+                    <p>Ranked among top universities nationally and internationally.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section">
+        <div class="container">
+            <h2>Our Courses</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Engineering & Technology</h3>
+                    <p>B.Tech, M.Tech in Computer Science, Electronics, Mechanical, Civil</p>
+                </div>
+                <div class="card">
+                    <h3>Business & Management</h3>
+                    <p>BBA, MBA with specializations in Finance, Marketing, HR, Operations</p>
+                </div>
+                <div class="card">
+                    <h3>Sciences</h3>
+                    <p>B.Sc, M.Sc in Physics, Chemistry, Mathematics, Biology</p>
+                </div>
+                <div class="card">
+                    <h3>Arts & Humanities</h3>
+                    <p>BA, MA in Literature, History, Psychology, Sociology</p>
+                </div>
+                <div class="card">
+                    <h3>Medicine & Healthcare</h3>
+                    <p>MBBS, BDS, B.Pharm, Nursing programs</p>
+                </div>
+                <div class="card">
+                    <h3>Law</h3>
+                    <p>5-year integrated BA LLB, BBA LLB, and LLM programs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Buttons -->
+    <div class="cta-section">
+        <div class="container">
+            <button class="btn" onclick="openModal()">Check Course-wise Fees</button>
+            <a href="/Fee_Booklet_2025.pdf" class="btn btn-secondary" onclick="downloadBrochure(event)">Download Brochure</a>
+            <a href="#apply" class="btn btn-tertiary">Apply Now</a>
+        </div>
+    </div>
+
+    <!-- Placements Section -->
+    <section id="placements" class="section">
+        <div class="container">
+            <h2>Placements</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>95% Placement Rate</h3>
+                    <p>Consistent track record of excellent placements across all programs.</p>
+                </div>
+                <div class="card">
+                    <h3>500+ Recruiters</h3>
+                    <p>Top companies from various industries visit our campus annually.</p>
+                </div>
+                <div class="card">
+                    <h3>₹12 LPA Average Package</h3>
+                    <p>Competitive salary packages with highest going up to ₹45 LPA.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="section">
+        <div class="container">
+            <h2>Campus Facilities</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Modern Infrastructure</h3>
+                    <p>State-of-the-art classrooms, labs, and research facilities.</p>
+                </div>
+                <div class="card">
+                    <h3>Library & Resources</h3>
+                    <p>Extensive collection of books, journals, and digital resources.</p>
+                </div>
+                <div class="card">
+                    <h3>Sports Complex</h3>
+                    <p>Indoor and outdoor sports facilities for various games.</p>
+                </div>
+                <div class="card">
+                    <h3>Hostels</h3>
+                    <p>Comfortable accommodation with modern amenities for students.</p>
+                </div>
+                <div class="card">
+                    <h3>Healthcare</h3>
+                    <p>24/7 medical facilities with qualified healthcare professionals.</p>
+                </div>
+                <div class="card">
+                    <h3>Cafeteria</h3>
+                    <p>Multiple dining options serving nutritious and hygienic food.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Form Section -->
+    <section id="apply" class="section">
+        <div class="container">
+            <h2>Apply Now</h2>
+            <div id="formMessage" class="message"></div>
+            <form class="lead-form" id="leadForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number (10-digit, India) *</label>
+                    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required placeholder="9876543210">
+                </div>
+                
+                <div class="form-group">
+                    <label for="state">State *</label>
+                    <select id="state" name="state" required>
+                        <option value="">Select State</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseInterested">Course Interested *</label>
+                    <select id="courseInterested" name="courseInterested" required>
+                        <option value="">Select Course</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="BBA">BBA</option>
+                        <option value="MBA">MBA</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="M.Sc">M.Sc</option>
+                        <option value="BA">BA</option>
+                        <option value="MA">MA</option>
+                        <option value="MBBS">MBBS</option>
+                        <option value="BDS">BDS</option>
+                        <option value="B.Pharm">B.Pharm</option>
+                        <option value="BA LLB">BA LLB</option>
+                        <option value="BBA LLB">BBA LLB</option>
+                        <option value="LLM">LLM</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="intakeYear">Intake Year *</label>
+                    <select id="intakeYear" name="intakeYear" required>
+                        <option value="">Select Year</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">
+                        I agree to receive information regarding my submitted application and other promotional communications.
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Fee Modal -->
+    <div id="feeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 style="margin-bottom: 20px;">Course-wise Fee Structure</h2>
+            <div id="feeDetails">
+                <!-- Fee details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+
+    
+<!-- Brochure Download Modal -->
+<div id="brochureModal" class="brochure-modal">
+    <div class="brochure-modal-content">
+        <span class="brochure-close" onclick="closeBrochureModal()">&times;</span>
+        
+        <div id="brochureFormSection">
+            <div class="brochure-header">
+                <h3>Download University Brochure</h3>
+                <p>Get complete information about courses, campus life, and admission process</p>
+            </div>
+
+            <form class="quick-form" id="brochureForm">
+                <div class="form-group">
+                    <label for="brochureName">Name *</label>
+                    <input type="text" id="brochureName" name="name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="brochureEmail">Email *</label>
+                    <input type="email" id="brochureEmail" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="brochurePhone">Phone Number *</label>
+                    <input type="tel" id="brochurePhone" name="phone" class="form-control" 
+                           pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210">
+                </div>
+                
+                <div class="form-group">
+                    <label for="brochureCourse">Interested Course</label>
+                    <select id="brochureCourse" name="course" class="form-control">
+                        <option value="">Select Course (Optional)</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="BBA">BBA</option>
+                        <option value="MBA">MBA</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="M.Sc">M.Sc</option>
+                        <option value="BA">BA</option>
+                        <option value="MA">MA</option>
+                        <option value="MBBS">MBBS</option>
+                        <option value="BDS">BDS</option>
+                        <option value="B.Pharm">B.Pharm</option>
+                        <option value="BA LLB">BA LLB</option>
+                        <option value="BBA LLB">BBA LLB</option>
+                        <option value="LLM">LLM</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                    Download Brochure (PDF, 5MB)
+                </button>
+            </form>
+
+            <span class="skip-link" onclick="directDownload()">Skip and download directly</span>
+        </div>
+
+        <div class="loading-spinner" id="loadingSpinner"></div>
+
+        <div class="download-success" id="downloadSuccess">
+            <div class="icon">✅</div>
+            <h4>Brochure Downloaded Successfully!</h4>
+            <p>Thank you for your interest in Sharda University</p>
+            
+            <div class="download-info">
+                <h5>What's included in the brochure:</h5>
+                <ul>
+                    <li>Complete course curriculum and structure</li>
+                    <li>Detailed fee structure and payment plans</li>
+                    <li>Scholarship opportunities</li>
+                    <li>Campus facilities and infrastructure</li>
+                    <li>Placement statistics and top recruiters</li>
+                    <li>Admission process and eligibility</li>
+                    <li>Student life and activities</li>
+                </ul>
+            </div>
+
+            <button class="btn" onclick="closeBrochureModal()" style="margin-top: 20px;">Close</button>
+        </div>
+    </div>
+</div>
+
+
+    <script>
+        // Fee data (simulating JSON/API response)
+        const feeData = {
+            "B.Tech": { min: 150000, max: 200000 },
+            "M.Tech": { min: 100000, max: 150000 },
+            "BBA": { min: 80000, max: 120000 },
+            "MBA": { min: 200000, max: 300000 },
+            "B.Sc": { min: 50000, max: 80000 },
+            "M.Sc": { min: 60000, max: 90000 },
+            "BA": { min: 40000, max: 60000 },
+            "MA": { min: 45000, max: 65000 },
+            "MBBS": { min: 800000, max: 1200000 },
+            "BDS": { min: 400000, max: 600000 },
+            "B.Pharm": { min: 120000, max: 180000 },
+            "BA LLB": { min: 150000, max: 200000 },
+            "BBA LLB": { min: 160000, max: 210000 },
+            "LLM": { min: 100000, max: 150000 }
+        };
+
+        // Modal functions
+        function openModal() {
+            const modal = document.getElementById('feeModal');
+            const feeDetails = document.getElementById('feeDetails');
+            
+            // Generate fee details HTML
+            let html = '';
+            for (const [course, fees] of Object.entries(feeData)) {
+                html += `
+                    <div class="fee-item">
+                        <h4>${course}</h4>
+                        <div class="fee-amount">₹${fees.min.toLocaleString('en-IN')} - ₹${fees.max.toLocaleString('en-IN')}</div>
+                    </div>
+                `;
+            }
+            
+            feeDetails.innerHTML = html;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('feeModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('feeModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Form submission
+        document.getElementById('leadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                state: document.getElementById('state').value,
+                courseInterested: document.getElementById('courseInterested').value,
+                intakeYear: document.getElementById('intakeYear').value,
+                consent: document.getElementById('consent').checked,
+                timestamp: new Date().toISOString(),
+                source: 'LP-1'
+            };
+
+            const messageBox = document.getElementById('formMessage');
+            
+            try {
+                
+                const PIPEDREAM_URL = 'https://eoxueuob0zrdc6v.m.pipedream.net';
+
+                
+                const response = await fetch(PIPEDREAM_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    messageBox.className = 'message success';
+                    messageBox.textContent = 'Thank you for your application! We will contact you soon.';
+                    messageBox.style.display = 'block';
+                    document.getElementById('leadForm').reset();
+                    
+                    // Scroll to message
+                    messageBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        messageBox.style.display = 'none';
+                    }, 5000);
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                messageBox.className = 'message error';
+                messageBox.textContent = 'There was an error submitting your application. Please try again.';
+                messageBox.style.display = 'block';
+                
+                // For testing without actual endpoint
+                console.log('Form Data:', formData);
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    messageBox.style.display = 'none';
+                }, 5000);
+            }
+        });
+
+        // Download brochure function
+        function downloadBrochure(e) {
+            e.preventDefault();
+            alert('Brochure download will start shortly...');
+            // Add actual download logic here
+            window.location.href = '/Fee_Booklet_2025.pdf';
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Phone number validation
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+        });
+
+         // Brochure Download Functionality
+    function downloadBrochure(event) {
+        if (event) event.preventDefault();
+        document.getElementById('brochureModal').style.display = 'block';
+        document.getElementById('brochureFormSection').style.display = 'block';
+        document.getElementById('downloadSuccess').style.display = 'none';
+    }
+
+    function closeBrochureModal() {
+        document.getElementById('brochureModal').style.display = 'none';
+        document.getElementById('brochureForm').reset();
+    }
+
+    // Handle brochure form submission
+    document.getElementById('brochureForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            name: document.getElementById('brochureName').value,
+            email: document.getElementById('brochureEmail').value,
+            phone: document.getElementById('brochurePhone').value,
+            course: document.getElementById('brochureCourse').value,
+            downloadType: 'brochure',
+            timestamp: new Date().toISOString(),
+            source: 'LP-1-Brochure'
+        };
+
+        // Show loading
+        document.getElementById('loadingSpinner').style.display = 'block';
+        document.getElementById('brochureFormSection').style.display = 'none';
+
+        try {
+            // Send data to Pipedream
+            const PIPEDREAM_URL = 'https://eoxueuob0zrdc6v.m.pipedream.net';
+            
+            // Uncomment when you have actual endpoint
+            /*
+            const response = await fetch(PIPEDREAM_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            */
+
+            // Simulate delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Trigger download
+            triggerBrochureDownload();
+
+            // Show success message
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('downloadSuccess').style.display = 'block';
+
+            // Log for testing
+            console.log('Brochure Lead:', formData);
+
+        } catch (error) {
+            console.error('Error:', error);
+            document.getElementById('loadingSpinner').style.display = 'none';
+            alert('Download started! Please check your downloads folder.');
+            triggerBrochureDownload();
+            closeBrochureModal();
+        }
+    } );
+
+    // Direct download without form
+    function directDownload() {
+        triggerBrochureDownload();
+        
+        // Still track the download
+        const trackData = {
+            type: 'direct_download',
+            timestamp: new Date().toISOString(),
+            source: 'LP-1-Direct'
+        };
+        console.log('Direct Download:', trackData);
+        
+        // Show brief message
+        document.getElementById('brochureFormSection').style.display = 'none';
+        document.getElementById('downloadSuccess').style.display = 'block';
+    }
+
+    // Actual download trigger
+    function triggerBrochureDownload() {
+        // Method 1: Download existing PDF from server
+        const link = document.createElement('a');
+        link.href = '/Fee_Booklet_2025.pdf'; // Update with actual path
+        link.download = 'Sharda-University-Brochure-2024.pdf';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Method 2: Generate PDF dynamically (requires jsPDF library)
+        // Uncomment if using jsPDF
+        // generatePDFBrochure();
+
+        // Method 3: Download from CDN/Cloud Storage
+        // window.open('https://your-cdn.com/brochure.pdf', '_blank');
+    }
+
+    // Generate PDF dynamically (optional - requires jsPDF library)
+    function generatePDFBrochure() {
+        // Add this script tag to your HTML: 
+        // <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+        
+        
+        if (typeof window.jspdf !== 'undefined') {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Add content to PDF
+            doc.setFontSize(20);
+            doc.text('Sharda University', 105, 20, { align: 'center' });
+            
+            doc.setFontSize(12);
+            doc.text('Shaping Tomorrow\'s Leaders Today', 105, 30, { align: 'center' });
+            
+            // Add more content
+            doc.setFontSize(14);
+            doc.text('About Us', 20, 50);
+            doc.setFontSize(10);
+            const aboutText = 'Sharda University is a premier institution dedicated to providing world-class education across multiple disciplines. With over 50 years of academic excellence, we\'ve been at the forefront of educational innovation.';
+            doc.text(aboutText, 20, 60, { maxWidth: 170 });
+
+            // Courses section
+            doc.setFontSize(14);
+            doc.text('Our Courses', 20, 85);
+            doc.setFontSize(10);
+            doc.text('• B.Tech - Computer Science, Electronics, Mechanical, Civil', 20, 95);
+            doc.text('• MBA/BBA - Finance, Marketing, HR, Operations', 20, 102);
+            doc.text('• Medical - MBBS, BDS, B.Pharm, Nursing', 20, 109);
+            doc.text('• Sciences - B.Sc, M.Sc in Physics, Chemistry, Mathematics', 20, 116);
+            doc.text('• Law - BA LLB, BBA LLB, LLM', 20, 123);
+
+            // Add new page
+            doc.addPage();
+            
+            // Fee structure
+            doc.setFontSize(14);
+            doc.text('Fee Structure (Annual)', 20, 20);
+            doc.setFontSize(10);
+            doc.text('B.Tech: ₹1,50,000 - ₹2,00,000', 20, 30);
+            doc.text('MBA: ₹2,00,000 - ₹3,00,000', 20, 37);
+            doc.text('MBBS: ₹8,00,000 - ₹12,00,000', 20, 44);
+            doc.text('B.Sc: ₹50,000 - ₹80,000', 20, 51);
+
+            // Contact info
+            doc.setFontSize(14);
+            doc.text('Contact Information', 20, 70);
+            doc.setFontSize(10);
+            doc.text('Email: admissions@excellenceuniversity.edu', 20, 80);
+            doc.text('Phone: +91-9876543210', 20, 87);
+            doc.text('Website: www.excellenceuniversity.edu', 20, 94);
+            doc.text('Address: Campus Road, Education City, India - 123456', 20, 101);
+
+            // Save the PDF
+            doc.save('Sharda-University-Brochure-2024.pdf');
+        }
+    }
+
+
+    // Phone validation for brochure form
+    document.getElementById('brochurePhone').addEventListener('input', function(e) {
+        this.value = this.value.replace(/\D/g, '');
+        if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+        }
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('brochureModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeBrochureModal();
+        }
+    });
+
+    </script>
+</body>
+</html>

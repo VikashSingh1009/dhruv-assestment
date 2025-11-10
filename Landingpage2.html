@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global University - Transform Your Future</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Modern Header */
+        .hero {
+            background: linear-gradient(120deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,133.3C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 30px 0;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            border-radius: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #2a5298;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: #666;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-alt {
+            background: #f7f9fc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        /* CTA Buttons */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        /* Form Styling */
+        .application-form {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            margin: 25px 0;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-dialog {
+            background-color: white;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-close {
+            font-size: 30px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .fee-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .fee-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .fee-course {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .fee-range {
+            font-size: 1.1rem;
+            color: #2a5298;
+            font-weight: 700;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-success {
+            background: #d1f2eb;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #842029;
+            border: 1px solid #f5c2c7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .application-form {
+                padding: 30px 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+        /* Brochure Download Modal */
+    .brochure-modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        backdrop-filter: blur(5px);
+        animation: fadeIn 0.3s;
+    }
+
+    .brochure-modal-content {
+        background: white;
+        margin: 5% auto;
+        padding: 40px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 500px;
+        animation: slideIn 0.3s;
+        position: relative;
+    }
+
+    .brochure-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .brochure-header h3 {
+        color: #667eea;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .brochure-header p {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .quick-form {
+        margin-bottom: 20px;
+    }
+
+    .quick-form .form-group {
+        margin-bottom: 15px;
+    }
+
+    .download-success {
+        display: none;
+        text-align: center;
+        padding: 30px;
+        animation: fadeIn 0.5s;
+    }
+
+    .download-success .icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+
+    .download-success h4 {
+        color: #28a745;
+        margin-bottom: 10px;
+    }
+
+    .download-info {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    .download-info h5 {
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    .download-info ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .download-info li {
+        padding: 8px 0;
+        color: #666;
+        position: relative;
+        padding-left: 25px;
+    }
+
+    .download-info li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .skip-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #666;
+        font-size: 0.9rem;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+
+    .skip-link:hover {
+        color: #667eea;
+    }
+
+    .brochure-close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 30px;
+        color: #999;
+        cursor: pointer;
+    }
+
+    .brochure-close:hover {
+        color: #333;
+    }
+
+    /* Loading animation */
+    .loading-spinner {
+        display: none;
+        width: 40px;
+        height: 40px;
+        margin: 20px auto;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Silver Oak  University</h1>
+                <p>Join India's most innovative university and become part of a global community of leaders and innovators</p>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="showFeeModal()">Check Course-wise Fees</button>
+                    <button class="btn btn-success" onclick="downloadBrochure()">Download Brochure</button>
+                    <a href="#apply-section" class="btn btn-warning">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>25,000+</h3>
+                    <p>Students Enrolled</p>
+                </div>
+                <div class="stat-item">
+                    <h3>150+</h3>
+                    <p>Expert Faculty</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Placement Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Global Partners</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Silver Oak  University?</h2>
+            <p class="section-subtitle">We offer world-class education with a focus on innovation, research, and holistic development</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Academic Excellence</h3>
+                    <p>Cutting-edge curriculum designed in collaboration with industry leaders and academic experts worldwide.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Exposure</h3>
+                    <p>International exchange programs, global internships, and collaborations with top universities worldwide.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Industry Connections</h3>
+                    <p>Strong ties with Fortune 500 companies ensuring excellent placement opportunities and career growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Popular Programs</h2>
+            <p class="section-subtitle">Choose from 200+ programs across various disciplines</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Engineering & Technology</h3>
+                    <p>Computer Science, AI/ML, Data Science, Electronics, Mechanical, Civil Engineering</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Management Studies</h3>
+                    <p>MBA, BBA, Executive MBA with specializations in Finance, Marketing, HR, Operations</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Medical Sciences</h3>
+                    <p>MBBS, BDS, Nursing, Pharmacy, and Allied Health Sciences programs</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Liberal Arts</h3>
+                    <p>Literature, Psychology, Sociology, Political Science, and International Relations</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Law Programs</h3>
+                    <p>5-year integrated law programs, LLM, and specialized certification courses</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Design & Media</h3>
+                    <p>Fashion Design, Interior Design, Animation, Film Making, and Digital Media</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">World-Class Facilities</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏗️</div>
+                    <h3>Modern Infrastructure</h3>
+                    <p>Smart classrooms, advanced laboratories, and research centers with cutting-edge technology.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Digital Library</h3>
+                    <p>Access to millions of books, journals, and research papers through our digital library system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏃</div>
+                    <h3>Sports Complex</h3>
+                    <p>Olympic-size swimming pool, indoor stadiums, gym, and facilities for 20+ sports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form Section -->
+    <section id="apply-section" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Start Your Journey Today</h2>
+            <p class="section-subtitle">Fill out the form below and our admission counselors will guide you through the process</p>
+            
+            <div id="alertMessage" class="alert"></div>
+            
+            <form class="application-form" id="applicationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">First Name *</label>
+                        <input type="text" class="form-control" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">Last Name *</label>
+                        <input type="text" class="form-control" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label class="form-label" for="emailAddress">Email Address *</label>
+                    <input type="email" class="form-control" id="emailAddress" name="email" required>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label class="form-label" for="phoneNumber">Phone Number (10 digits) *</label>
+                    <input type="tel" class="form-control" id="phoneNumber" name="phone" 
+                           pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="stateSelect">State *</label>
+                        <select class="form-control" id="stateSelect" name="state" required>
+                            <option value="">Choose State...</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="intakeSelect">Intake Year *</label>
+                        <select class="form-control" id="intakeSelect" name="intakeYear" required>
+                            <option value="">Select Year...</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label class="form-label" for="courseSelect">Course Interested *</label>
+                    <select class="form-control" id="courseSelect" name="courseInterested" required>
+                        <option value="">Select Course...</option>
+                        <optgroup label="Engineering">
+                            <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+                            <option value="B.Tech Electronics">B.Tech Electronics</option>
+                            <option value="B.Tech Mechanical">B.Tech Mechanical</option>
+                            <option value="B.Tech Civil">B.Tech Civil</option>
+                            <option value="M.Tech">M.Tech</option>
+                        </optgroup>
+                        <optgroup label="Management">
+                            <option value="BBA">BBA</option>
+                            <option value="MBA">MBA</option>
+                            <option value="Executive MBA">Executive MBA</option>
+                        </optgroup>
+                        <optgroup label="Medical">
+                            <option value="MBBS">MBBS</option>
+                            <option value="BDS">BDS</option>
+                            <option value="B.Pharm">B.Pharm</option>
+                            <option value="Nursing">Nursing</option>
+                        </optgroup>
+                        <optgroup label="Sciences">
+                            <option value="B.Sc">B.Sc</option>
+                            <option value="M.Sc">M.Sc</option>
+                            <option value="Ph.D">Ph.D</option>
+                        </optgroup>
+                        <optgroup label="Arts">
+                            <option value="BA">BA</option>
+                            <option value="MA">MA</option>
+                        </optgroup>
+                        <optgroup label="Law">
+                            <option value="BA LLB">BA LLB</option>
+                            <option value="BBA LLB">BBA LLB</option>
+                            <option value="LLM">LLM</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="consentCheck" name="consent" required>
+                    <label for="consentCheck">
+                        I agree to receive information about my application and other updates from Silver Oak  University. 
+                        I understand that I can unsubscribe at any time.
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Fee Modal -->
+    <div id="feeModal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2>Course Fee Structure 2024-25</h2>
+                <span class="modal-close" onclick="closeFeeModal()">&times;</span>
+            </div>
+            <div class="fee-grid" id="feeContent">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+
+    <div id="brochureModal" class="brochure-modal">
+    <div class="brochure-modal-content">
+        <span class="brochure-close" onclick="closeBrochureModal()">&times;</span>
+        
+        <div id="brochureFormSection">
+            <div class="brochure-header">
+                <h3>Download University Brochure</h3>
+                <p>Get complete information about courses, campus life, and admission process</p>
+            </div>
+
+            <form class="quick-form" id="brochureForm">
+                <div class="form-group">
+                    <label for="brochureName">Name *</label>
+                    <input type="text" id="brochureName" name="name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="brochureEmail">Email *</label>
+                    <input type="email" id="brochureEmail" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="brochurePhone">Phone Number *</label>
+                    <input type="tel" id="brochurePhone" name="phone" class="form-control" 
+                           pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210">
+                </div>
+                
+                <div class="form-group">
+                    <label for="brochureCourse">Interested Course</label>
+                    <select id="brochureCourse" name="course" class="form-control">
+                        <option value="">Select Course (Optional)</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="BBA">BBA</option>
+                        <option value="MBA">MBA</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="M.Sc">M.Sc</option>
+                        <option value="BA">BA</option>
+                        <option value="MA">MA</option>
+                        <option value="MBBS">MBBS</option>
+                        <option value="BDS">BDS</option>
+                        <option value="B.Pharm">B.Pharm</option>
+                        <option value="BA LLB">BA LLB</option>
+                        <option value="BBA LLB">BBA LLB</option>
+                        <option value="LLM">LLM</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                    Download Brochure (PDF, 5MB)
+                </button>
+            </form>
+
+            <span class="skip-link" onclick="directDownload()">Skip and download directly</span>
+        </div>
+
+        <div class="loading-spinner" id="loadingSpinner"></div>
+
+        <div class="download-success" id="downloadSuccess">
+            <div class="icon">✅</div>
+            <h4>Brochure Downloaded Successfully!</h4>
+            <p>Thank you for your interest in Silver Oak  University</p>
+            
+            <div class="download-info">
+                <h5>What's included in the brochure:</h5>
+                <ul>
+                    <li>Complete course curriculum and structure</li>
+                    <li>Detailed fee structure and payment plans</li>
+                    <li>Scholarship opportunities</li>
+                    <li>Campus facilities and infrastructure</li>
+                    <li>Placement statistics and top recruiters</li>
+                    <li>Admission process and eligibility</li>
+                    <li>Student life and activities</li>
+                </ul>
+            </div>
+
+            <button class="btn" onclick="closeBrochureModal()" style="margin-top: 20px;">Close</button>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // Course fee data
+        const courseFees = {
+            "B.Tech Computer Science": { min: 175000, max: 225000 },
+            "B.Tech Electronics": { min: 160000, max: 210000 },
+            "B.Tech Mechanical": { min: 150000, max: 200000 },
+            "B.Tech Civil": { min: 140000, max: 190000 },
+            "M.Tech": { min: 120000, max: 170000 },
+            "BBA": { min: 90000, max: 140000 },
+            "MBA": { min: 250000, max: 350000 },
+            "Executive MBA": { min: 300000, max: 400000 },
+            "MBBS": { min: 900000, max: 1400000 },
+            "BDS": { min: 450000, max: 650000 },
+            "B.Pharm": { min: 130000, max: 200000 },
+            "Nursing": { min: 80000, max: 120000 },
+            "B.Sc": { min: 60000, max: 90000 },
+            "M.Sc": { min: 70000, max: 100000 },
+            "Ph.D": { min: 100000, max: 150000 },
+            "BA": { min: 45000, max: 70000 },
+            "MA": { min: 50000, max: 75000 },
+            "BA LLB": { min: 160000, max: 220000 },
+            "BBA LLB": { min: 170000, max: 230000 },
+            "LLM": { min: 110000, max: 160000 }
+        };
+
+        // Show fee modal
+        function showFeeModal() {
+            const modal = document.getElementById('feeModal');
+            const feeContent = document.getElementById('feeContent');
+            
+            let html = '';
+            for (const [course, fee] of Object.entries(courseFees)) {
+                html += `
+                    <div class="fee-card">
+                        <span class="fee-course">${course}</span>
+                        <span class="fee-range">₹${fee.min.toLocaleString('en-IN')} - ₹${fee.max.toLocaleString('en-IN')}/year</span>
+                    </div>
+                `;
+            }
+            
+            feeContent.innerHTML = html;
+            modal.style.display = 'block';
+        }
+
+        // Close fee modal
+        function closeFeeModal() {
+            document.getElementById('feeModal').style.display = 'none';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('feeModal');
+            if (event.target == modal) {
+                closeFeeModal();
+            }
+        }
+
+        // Download brochure
+        function downloadBrochure() {
+            alert('Your brochure download will start automatically...');
+            // Implement actual download logic here
+            window.location.href = '/prospectus_sou.pdf';
+        }
+
+        // Form submission handler
+        document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            
+            const formData = {
+                fullName: `${firstName} ${lastName}`,
+                email: document.getElementById('emailAddress').value,
+                phone: document.getElementById('phoneNumber').value,
+                state: document.getElementById('stateSelect').value,
+                courseInterested: document.getElementById('courseSelect').value,
+                intakeYear: document.getElementById('intakeSelect').value,
+                consent: document.getElementById('consentCheck').checked,
+                timestamp: new Date().toISOString(),
+                source: 'LP-2'
+            };
+
+            const alertBox = document.getElementById('alertMessage');
+            
+            try {
+                // Replace with your Pipedream webhook URL
+                const WEBHOOK_URL = 'https://eoxueuob0zrdc6v.m.pipedream.net';
+                
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    alertBox.className = 'alert alert-success';
+                    alertBox.textContent = 'Application submitted successfully! Our admission team will contact you within 24 hours.';
+                    alertBox.style.display = 'block';
+                    document.getElementById('applicationForm').reset();
+                    
+                    // Scroll to alert
+                    alertBox.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Hide after 5 seconds
+                    setTimeout(() => {
+                        alertBox.style.display = 'none';
+                    }, 5000);
+                } else {
+                    throw new Error('Failed to submit');
+                }
+            } catch (error) {
+                alertBox.className = 'alert alert-error';
+                alertBox.textContent = 'Sorry, there was an error submitting your application. Please try again or contact support.';
+                alertBox.style.display = 'block';
+                
+                // Log for debugging
+                console.log('Submission Data:', formData);
+                
+                setTimeout(() => {
+                    alertBox.style.display = 'none';
+                }, 5000);
+            }
+        });
+
+        // Phone number formatting
+        document.getElementById('phoneNumber').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+
+        // Brochure Download Functionality
+    function downloadBrochure(event) {
+        if (event) event.preventDefault();
+        document.getElementById('brochureModal').style.display = 'block';
+        document.getElementById('brochureFormSection').style.display = 'block';
+        document.getElementById('downloadSuccess').style.display = 'none';
+    }
+
+    function closeBrochureModal() {
+        document.getElementById('brochureModal').style.display = 'none';
+        document.getElementById('brochureForm').reset();
+    }
+
+    // Handle brochure form submission
+    document.getElementById('brochureForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            name: document.getElementById('brochureName').value,
+            email: document.getElementById('brochureEmail').value,
+            phone: document.getElementById('brochurePhone').value,
+            course: document.getElementById('brochureCourse').value,
+            downloadType: 'brochure',
+            timestamp: new Date().toISOString(),
+            source: 'LP-1-Brochure'
+        };
+
+        // Show loading
+        document.getElementById('loadingSpinner').style.display = 'block';
+        document.getElementById('brochureFormSection').style.display = 'none';
+
+        try {
+            // Send data to Pipedream
+            const PIPEDREAM_URL = 'https://eoxueuob0zrdc6v.m.pipedream.net';
+            
+            // Uncomment when you have actual endpoint
+            /*
+            const response = await fetch(PIPEDREAM_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            */
+
+            // Simulate delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Trigger download
+            triggerBrochureDownload();
+
+            // Show success message
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('downloadSuccess').style.display = 'block';
+
+            // Log for testing
+            console.log('Brochure Lead:', formData);
+
+        } catch (error) {
+            console.error('Error:', error);
+            document.getElementById('loadingSpinner').style.display = 'none';
+            alert('Download started! Please check your downloads folder.');
+            triggerBrochureDownload();
+            closeBrochureModal();
+        }
+    });
+
+    // Direct download without form
+    function directDownload() {
+        triggerBrochureDownload();
+        
+        // Still track the download
+        const trackData = {
+            type: 'direct_download',
+            timestamp: new Date().toISOString(),
+            source: 'LP-1-Direct'
+        };
+        console.log('Direct Download:', trackData);
+        
+        // Show brief message
+        document.getElementById('brochureFormSection').style.display = 'none';
+        document.getElementById('downloadSuccess').style.display = 'block';
+    }
+
+    // Actual download trigger
+    function triggerBrochureDownload() {
+        // Method 1: Download existing PDF from server
+        const link = document.createElement('a');
+        link.href = '/prospectus_sou.pdf'; // Update with actual path
+        link.download = 'Silver Oak University-Brochure-2024.pdf';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Method 2: Generate PDF dynamically (requires jsPDF library)
+        // Uncomment if using jsPDF
+        // generatePDFBrochure();
+
+        // Method 3: Download from CDN/Cloud Storage
+        // window.open('https://your-cdn.com/brochure.pdf', '_blank');
+    }
+
+    // Generate PDF dynamically (optional - requires jsPDF library)
+    function generatePDFBrochure() {
+        // Add this script tag to your HTML: 
+        // <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+       
+        
+        if (typeof window.jspdf !== 'undefined') {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Add content to PDF
+            doc.setFontSize(20);
+            doc.text('Silver Oak  University', 105, 20, { align: 'center' });
+            
+            doc.setFontSize(12);
+            doc.text('Shaping Tomorrow\'s Leaders Today', 105, 30, { align: 'center' });
+            
+            // Add more content
+            doc.setFontSize(14);
+            doc.text('About Us', 20, 50);
+            doc.setFontSize(10);
+            const aboutText = 'Silver Oak  University is a premier institution dedicated to providing world-class education across multiple disciplines. With over 50 years of academic excellence, we\'ve been at the forefront of educational innovation.';
+            doc.text(aboutText, 20, 60, { maxWidth: 170 });
+
+            // Courses section
+            doc.setFontSize(14);
+            doc.text('Our Courses', 20, 85);
+            doc.setFontSize(10);
+            doc.text('• B.Tech - Computer Science, Electronics, Mechanical, Civil', 20, 95);
+            doc.text('• MBA/BBA - Finance, Marketing, HR, Operations', 20, 102);
+            doc.text('• Medical - MBBS, BDS, B.Pharm, Nursing', 20, 109);
+            doc.text('• Sciences - B.Sc, M.Sc in Physics, Chemistry, Mathematics', 20, 116);
+            doc.text('• Law - BA LLB, BBA LLB, LLM', 20, 123);
+
+            // Add new page
+            doc.addPage();
+            
+            // Fee structure
+            doc.setFontSize(14);
+            doc.text('Fee Structure (Annual)', 20, 20);
+            doc.setFontSize(10);
+            doc.text('B.Tech: ₹1,50,000 - ₹2,00,000', 20, 30);
+            doc.text('MBA: ₹2,00,000 - ₹3,00,000', 20, 37);
+            doc.text('MBBS: ₹8,00,000 - ₹12,00,000', 20, 44);
+            doc.text('B.Sc: ₹50,000 - ₹80,000', 20, 51);
+
+            // Contact info
+            doc.setFontSize(14);
+            doc.text('Contact Information', 20, 70);
+            doc.setFontSize(10);
+            doc.text('Email: admissions@globaluniversity.edu', 20, 80);
+            doc.text('Phone: +91-9876543210', 20, 87);
+            doc.text('Website: www.Globaluniversity.edu', 20, 94);
+            doc.text('Address: Campus Road, Education City, India - 123456', 20, 101);
+
+            // Save the PDF
+            doc.save('Silver Oak -University-Brochure-2024.pdf');
+        }
+    }
+
+    // Phone validation for brochure form
+    document.getElementById('brochurePhone').addEventListener('input', function(e) {
+        this.value = this.value.replace(/\D/g, '');
+        if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+        }
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('brochureModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeBrochureModal();
+        }
+    });
+    </script>
+</body>
+</html>
